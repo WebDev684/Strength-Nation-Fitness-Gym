@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Strength Nation Fitness Club Gym | Premium Gym Udaipur</title>
+    <!-- Icons & Typography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-orange: #ff5722;
+            --neon-hover: #ff7043;
+            --dark-bg: #0b0c10;
+            --card-bg: #1f2833;
+            --pure-black: #050505;
+            --text-white: #ffffff;
+            --text-muted: #c5c6c7;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Base & Structure Layout */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .logo-main {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--pure-black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-orange);
+            border-radius: 4px;
+        }
+
+        /* On-Scroll Reveal Framework */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium Fixed Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 87, 34, 0.15);
+        }
+
+        .logo-block {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+        .logo-main {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--text-white);
+            line-height: 1;
+        }
+        .logo-main span { color: var(--neon-orange); }
+        .logo-sub {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--neon-orange); }
+
+        .nav-cta-btn {
+            background: transparent;
+            border: 2px solid var(--neon-orange);
+            color: var(--text-white);
+            padding: 10px 22px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+        .nav-cta-btn:hover {
+            background: var(--neon-orange);
+            box-shadow: 0 0 15px rgba(255, 87, 34, 0.4);
+        }
+
+        /* High-Intensity Hero Section */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(5,5,5,0.7), rgba(11,12,16,0.95)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: 0 20px;
+        }
+
+        .hero-box { max-width: 900px; }
+        .hero-tag {
+            font-size: 1rem;
+            color: var(--neon-orange);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .hero-box h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+        .hero-box p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        /* Button Formats */
+        .btn-action-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-neon {
+            padding: 16px 36px;
+            background: var(--neon-orange);
+            color: var(--text-white);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            box-shadow: 0 5px 20px rgba(255, 87, 34, 0.3);
+        }
+        .btn-neon:hover {
+            background: var(--neon-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 87, 34, 0.5);
+        }
+        .btn-outline {
+            padding: 16px 36px;
+            background: transparent;
+            border: 2px solid var(--text-white);
+            color: var(--text-white);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        .btn-outline:hover {
+            background: var(--text-white);
+            color: var(--pure-black);
+            transform: translateY(-3px);
+        }
+
+        /* Section Universal Layout */
+        .section-padding {
+            padding: 120px 8%;
+            max-width: 1400px;
+            margin: auto;
+            width: 100%;
+        }
+
+        /* Split Feature Section (Anytime Fitness Mirror Style) */
+        .split-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .split-text h2 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        .split-text h2 span { color: var(--neon-orange); }
+        .split-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Google Live Rating Badge Box */
+        .rating-badge-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--card-bg);
+            padding: 18px 30px;
+            border-left: 4px solid var(--neon-orange);
+            margin-top: 15px;
+        }
+        .rating-num { font-size: 2.2rem; font-weight: 700; color: #fff; line-height: 1; }
+        .rating-stars { color: #ffcc00; font-size: 1.1rem; margin-bottom: 4px; }
+        .rating-count { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        .split-image {
+            position: relative;
+            border: 2px solid rgba(255, 87, 34, 0.2);
+            padding: 10px;
+        }
+        .split-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        /* Grid Framework for Gym Pillars */
+        .bg-matte-black {
+            background: var(--pure-black);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        .section-header p {
+            color: var(--neon-orange);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        .section-header h2 { font-size: 3rem; }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .amenity-card {
+            background: var(--card-bg);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .amenity-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 87, 34, 0.3);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+        .amenity-img {
+            height: 240px;
+            overflow: hidden;
+        }
+        .amenity-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .amenity-card:hover .amenity-img img { transform: scale(1.06); }
+        
+        .amenity-content { padding: 35px; }
+        .amenity-content h3 { font-size: 1.4rem; margin-bottom: 12px; letter-spacing: 0.5px; }
+        .amenity-content p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+        /* Leads Collection Form / Membership */
+        .membership-panel {
+            background: linear-gradient(rgba(5,5,5,0.9), rgba(5,5,5,0.9)), 
+                        url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            padding: 60px;
+            border: 1px solid rgba(255, 87, 34, 0.2);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .input-element {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 16px 20px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            width: 100%;
+            transition: var(--transition);
+        }
+        .input-element:focus {
+            border-color: var(--neon-orange);
+            background: rgba(255, 87, 34, 0.05);
+        }
+
+        /* Contact Details & Footer Layout */
+        footer {
+            background: var(--pure-black);
+            padding: 90px 8% 40px;
+            border-top: 2px solid rgba(255, 87, 34, 0.1);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        .footer-col h3 { font-size: 1.3rem; margin-bottom: 25px; color: var(--neon-orange); }
+        .footer-col p { color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; margin-bottom: 15px; }
+        .footer-col i { color: var(--neon-orange); margin-right: 12px; width: 20px; }
+        .footer-col a { color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+        .footer-col a:hover { color: var(--neon-orange); }
+
+        .social-tray {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .social-tray a {
+            width: 42px;
+            height: 42px;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: var(--transition);
+        }
+        .social-tray a:hover { background: var(--neon-orange); transform: scale(1.05); }
+
+        .footer-base {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Layout Modifications */
+        @media (max-width: 992px) {
+            .nav-links, .nav-cta-btn { display: none; }
+            nav { justify-content: center; padding: 15px; }
+            .hero-box h1 { font-size: 2.8rem; }
+            .hero-box p { font-size: 1rem; }
+            .split-container { grid-template-columns: 1fr; gap: 40px; }
+            .split-text h2 { font-size: 2.2rem; }
+            .split-image img { height: 320px; }
+            .section-padding { padding: 70px 5%; }
+            .section-header h2 { font-size: 2.2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .membership-panel { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Fitness Header -->
+    <nav>
+        <a href="#" class="logo-block">
+            <span class="logo-main">STRENGTH <span>NATION</span></span>
+            <span class="logo-sub">Fitness Club Gym</span>
+        </a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#amenities">Amenities</a>
+            <a href="#membership">Join Club</a>
+            <a href="#contact">Find Us</a>
+            <a href="tel:+917340181213" class="nav-cta-btn"><i class="fas fa-phone"></i> Call Gym</a>
+        </div>
+    </nav>
+
+    <!-- High-Octane Hero Area -->
+    <section id="home" class="hero">
+        <div class="hero-box">
+            <div class="hero-tag">Udaipur's Ultimate Power Sanctuary</div>
+            <h1>STRENGTH NATION FITNESS CLUB</h1>
+            <p>Break through plateaus, access world-class heavy iron mechanics, and train in an energetic ecosystem designed around authentic result execution.</p>
+            <div class="btn-action-group">
+                <a href="tel:+917340181213" class="btn-neon"><i class="fas fa-phone"></i> Instant Call Now</a>
+                <a href="https://wa.me/917340181213?text=Hello%20Strength%20Nation%20Gym!%20I%20want%20to%20know%20more%20about%20the%20membership%20plans%20and%20offers." target="_blank" class="btn-outline"><i class="fab fa-whatsapp"></i> Get Free Pass</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Anytime Style Split Grid -->
+    <section id="about" class="section-padding reveal">
+        <div class="split-container">
+            <div class="split-text">
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--neon-orange); font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">The Elite Standard</p>
+                <h2>Built For <span>High Performance</span></h2>
+                <p>Strength Nation Fitness Club Gym delivers an unparalleled fitness journey in Udaipur. Equipped with advanced bio-mechanical commercial range machinery, Olympic weight platforms, and professional strength conditioning zones, we cater to athletes who demand nothing less than perfection.</p>
+                
+                <!-- Google Rating Badge -->
+                <div class="rating-badge-box">
+                    <div class="rating-num">5.0</div>
+                    <div>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="rating-count">660+ Google Reviews</div>
+                    </div>
+                </div>
+            </div>
+            <div class="split-image">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Iron Training Area">
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities / Training Domains Grid -->
+    <section id="amenities" class="section-padding bg-matte-black reveal">
+        <div class="section-header">
+            <p>Engineered For Absolute Results</p>
+            <h2>Club Specialities</h2>
+        </div>
+        
+        <div class="amenities-grid">
+            <!-- Pillar 1 -->
+            <div class="amenity-card">
+                <div class="amenity-img">
+                    <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=600&q=80" alt="Strength Zone">
+                </div>
+                <div class="amenity-content">
+                    <h3>Heavy Strength Arena</h3>
+                    <p>Olympic lifting bars, heavy dumbbell blocks up to elite weights, and multi-functional power racks for hardcore training sessions.</p>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="amenity-card">
+                <div class="amenity-img">
+                    <img src="https://images.unsplash.com/photo-1518481612222-68bbe828ecd1?auto=format&fit=crop&w=600&q=80" alt="Cardio Setup">
+                </div>
+                <div class="amenity-content">
+                    <h3>HIIT & Pro Cardio Suite</h3>
+                    <p>Equipped with high-performance arc trainers, skill-mills, smart treadmills, and rowing trainers to ramp up calorie burn.</p>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="amenity-card">
+                <div class="amenity-img">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80" alt="Expert Mentors">
+                </div>
+                <div class="amenity-content">
+                    <h3>Elite Transformation Mentors</h3>
+                    <p>Certified sports science nutritionists and personal coaches dedicated to accelerating structural strength and fat loss goals safely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Call-To-Action Framework -->
+    <section id="membership" class="section-padding reveal">
+        <div class="membership-panel">
+            <div style="text-align: center;">
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--neon-orange); font-weight: 700; font-size: 0.85rem; margin-bottom: 10px;">Claim Priority Evaluation</p>
+                <h2 style="font-size: 2.5rem; text-transform: uppercase;">Get Consultation &amp; Pass</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 10px; font-weight: 300;">Fill up your parameters below. Our elite structural transformation team will secure your slot immediately.</p>
+            </div>
+            
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Your fitness priority pass has been locked. Our coaching director will reach out to you within 15 minutes.');">
+                <div class="form-row">
+                    <input type="text" class="input-element" placeholder="Your Full Name" required>
+                    <input type="tel" class="input-element" placeholder="Mobile Number" required>
+                    <select class="input-element" required>
+                        <option value="" disabled selected hidden>Primary Fitness Target</option>
+                        <option>Hypertrophy / Muscle Gain</option>
+                        <option>Aggressive Fat Shredding</option>
+                        <option>Athletic Conditioning & Endurance</option>
+                    </select>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button type="submit" class="btn-neon" style="border: none; cursor: pointer;">Activate Free Pass Now</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Strategic Location & Info Footer Layout -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="color:#fff;">STRENGTH <span>NATION</span></h3>
+                <p>The ultimate gold standard of premium gym systems, bodybuilding culture, and high-intensity structural fitness transformations in Rajasthan.</p>
+                <div class="social-tray">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Direct Access</h3>
+                <p><i class="fas fa-phone"></i> <a href="tel:+917340181213">073401 81213</a></p>
+                <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/917340181213" target="_blank">Instant WhatsApp Desk</a></p>
+                <p><i class="fas fa-clock"></i> 05:00 AM - 10:00 PM (Mon-Sat)</p>
+            </div>
+            <div class="footer-col">
+                <h3>Gym Location</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 297, Block-B, extension scheme, opposite to women Police Station, near Chitrakoot Nagar, Shyam Nagar, Bhuwana, Raghunathpura, Rajasthan 313001</p>
+            </div>
+        </div>
+        <div class="footer-base">
+            <p>&copy; 2026 Strength Nation Fitness Club Gym Udaipur. All Rights Reserved. Engineered with High-Intensity Professional Gym UI Layouts.</p>
+        </div>
+    </footer>
+
+    <!-- Fluid Scroll Engine Activation Script -->
+    <script>
+        window.addEventListener('scroll', fluidRevealEngine);
+
+        function fluidRevealEngine() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            const revealPoint = 65; 
+
+            reveals.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop < windowHeight - revealPoint) {
+                    section.classList.add('active');
+                }
+            });
+        }
+        
+        // Immediate launch upon browser frame render
+        fluidRevealEngine();
+    </script>
+</body>
+</html>
